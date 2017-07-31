@@ -14,7 +14,10 @@ ggplot(data_Q1,aes(y=Structure.Cost,x=Land.Value)) + geom_point()
 data_Q1$pred.SC <- predict(lm(Structure.Cost~log(Land.Value),data=data_Q1)) #$:添加列名称,lm：拟合关系，不做关系类型判断
 
 p1 <- ggplot(data_Q1,aes(x=log(Land.Value),y=Structure.Cost))#定义基础x轴和y轴，和演算逻辑
-p1 + geom_point(aes(color=Home.Value)) + geom_line(aes(y=pred.SC)#添加图形呈现的几何类型，
+p1 + geom_point(aes(color=Home.Value)) + geom_line(aes(y=pred.SC)#添加图形呈现的几何形态
+
+p1 + geom_text(aes(label=State),size=3) #添加文本标签
+
 
 
 
