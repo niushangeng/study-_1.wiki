@@ -16,7 +16,23 @@ data_Q1$pred.SC <- predict(lm(Structure.Cost~log(Land.Value),data=data_Q1)) #$:�
 p1 <- ggplot(data_Q1,aes(x=log(Land.Value),y=Structure.Cost))#定义基础x轴和y轴，和演算逻辑
 p1 + geom_point(aes(color=Home.Value)) + geom_line(aes(y=pred.SC)#添加图形呈现的几何形态
 
-p1 + geom_text(aes(label=State),size=3) #添加文本标签
+p1 + geom_text(aes(label=State),size=3) #将标签以文本方式呈现
+
+library(ggrepel)
+p1 + geom_point() + geom_text_repel(aes(label=Sate),size=3) #引入ggrepel,添加文本标签
+
+p1 + geom_point(aes(color=Home.Value,shape=Region)) #用两个变量定义标签颜色，形状
+
+setwd("C:\\Users\\Administrator\\Desktop\\Rgraphics\\dataSets")
+dat <- read.csv("EconomistData.CSV")
+head(dat)
+
+library(ggplot2)
+p1 <- ggplot(dat,aes(x=CPI,y=HDI))
+p1 + geom_point()
+p1 + geom_point(color="blue") #单独对标签标记单一颜色，color="",且要在aes()之外，或者说aes()之内均为变量
+
+args(function) #查看函数参数
 
 
 
