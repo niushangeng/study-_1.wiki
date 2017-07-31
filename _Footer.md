@@ -4,10 +4,17 @@ setwd("C:\\Users\\Administrator\\Desktop") #锁定路径
 library(ggplot2) #引入ggplot2库
 housing <- read.csv("landdata-states.csv") #读取excel文件，并命名为housing
 
-ggplot(housing,aes(x=Home.Value)) + geom_histogram()
+ggplot(housing,aes(x=Home.Value)) + geom_histogram() #ggplot绘图标准格式，ggpplot(数据源，aes(定义x,y轴))+几何形状(geom+几何())
 
 ggplot(subset(housing,State %in% c("MA","TX")),aes(x=Date,y=Home.Value,color=State)) + geom_point()
 
 data_Q1 <- subset(housing,Date==2017.06)
 ggplot(data_Q1,aes(y=Structure.Cost,x=Land.Value)) + geom_point()
+
+data_Q1$pred.SC <- predict(lm(Structure.Cost~log(Land.Value),data=data_Q1)) #$:添加列名称,lm：拟合关系，不做关系类型判断
+
+p1 <- ggplot(data_Q1,aes(x=log(Land.Value),y=Structure.Cost))#定义基础x轴和y轴，和演算逻辑
+p1 + geom_point(aes(color=Home.Value)) + geom_line(aes(y=pred.SC)#添加图形呈现的几何类型，
+
+
 
