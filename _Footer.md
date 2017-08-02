@@ -34,6 +34,12 @@ p1 + geom_point(color="blue") #单独对标签标记单一颜色，color="",且�
 
 args(function) #查看函数参数
 
+p3 <- ggplot(housing,aes(x=State,y=Home.Price.Index)) + theme(legend.position="top")
+p4 <- p3 + geom_point(aes(color=Date),size=1.5)
+
+p4 + scale_x_discrete(name="State Abbreviation") + scale_color_continuous(name="date",breaks=c(1976,1994,2013),
+labels=c("76","94","13"),low="blue",high="red")
+
 
 
 
