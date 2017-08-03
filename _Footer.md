@@ -59,3 +59,4 @@ library("rjson")
 result <- fromJSON(file="input.json") #使用fromJSON()读取json文件
 result_1 <- as.data.frame(result) #使用as.data.frame()将json格式转化为数据帧
 
+
