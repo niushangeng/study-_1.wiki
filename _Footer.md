@@ -40,6 +40,13 @@ p4 <- p3 + geom_point(aes(color=Date),size=1.5)
 p4 + scale_x_discrete(name="State Abbreviation") + scale_color_continuous(name="date",breaks=c(1976,1994,2013),
 labels=c("76","94","13"),low="blue",high="red")
 
+主要语法：
+
+getwd() #获取当前路径
+setwd() #设置新的工作目录
+
+data <- read.csv("source.csv")
+
 
 
 
