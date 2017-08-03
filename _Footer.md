@@ -46,7 +46,16 @@ getwd() #获取当前路径
 setwd() #设置新的工作目录
 
 data <- read.csv("source.csv")
+data_1 <- subset(data,model="ziying")
+data_2 <- subset(data,as.Date(start_date)>as.Date("2017-01-01") # as.Date 转化为日期
 
+write.csv(data,"output.csv") #使用write.csv创建新的csv，将data数据写入output表格
 
+library("XML")
+library("methods")
+result <- xmlParse(file="input.xml") #xml文件由xmlParse()读取
 
+library("rjson")
+result <- fromJSON(file="input.json") #使用fromJSON()读取json文件
+result_1 <- as.data.frame(result) #使用as.data.frame()将json格式转化为数据帧
 
