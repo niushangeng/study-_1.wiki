@@ -59,4 +59,18 @@ library("rjson")
 result <- fromJSON(file="input.json") #使用fromJSON()读取json文件
 result_1 <- as.data.frame(result) #使用as.data.frame()将json格式转化为数据帧
 
+dnorm(x,mean,sd) #正态分布函数，x是数字的向量，mean是样本数据的平均值，sd是标准差，它的默认值为1
+例如： x <- seq(-10,10,by=0.1)   y <- dnorm(x,mean=2.5,sd=0.5)
+rnorm()
+
+dbinom(x,size,prob) #二项分布函数，x是数字的向量，size是实验的数量，prob是每个试验成功的概率
+例如： x <- seq(0,50,by=1)   y <- dbinom(x,50,0.5)
+
+cbind和rbind区别：
+cbind是列合并，即m+n列；rbind是行合并，即m+n行
+
+
+
+
+
 
