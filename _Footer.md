@@ -82,9 +82,14 @@ guides：调整所有的text。
 coord_：调整坐标。
 theme：调整不与数据有关的图的元素的函数。
 
+ggplot(mpg, aes(class, fill = manufacturer)) +
+  geom_bar() #bar和histgram只能有一个变量，这里用fill来填充颜色
 
-
-
+ggplot(mpg, aes(cty, hwy)) +
+  geom_point() +
+  xlab("city miles per gallon") + #x轴名称
+  ylab("highway miles per gallon") + #y轴名称
+  ggtitle("city vs. highway miles per gallon") #图标标题
 
 
 
