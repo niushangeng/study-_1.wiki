@@ -69,6 +69,8 @@ dbinom(x,size,prob) #二项分布函数，x是数字的向量，size是实验的
 cbind和rbind区别：
 cbind是列合并，即m+n列；rbind是行合并，即m+n行
 
+x <- c(rnorm(100,14,5),rep(10,5)) #rnorm：100个平均值为14，sd(标准差)为5的数，rep：5个10
+
 
 
 
