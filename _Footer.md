@@ -71,6 +71,19 @@ cbind是列合并，即m+n列；rbind是行合并，即m+n行
 
 x <- c(rnorm(100,14,5),rep(10,5)) #rnorm：100个平均值为14，sd(标准差)为5的数，rep：5个10
 
+ggplot2里的所有函数可以分为以下几类：
+用于运算（我们在此不讲，如fortify_，mean_等）
+初始化、展示绘图等命令（ggplot，plot，print等）
+按变量组图（facet_等）
+真正的绘图命令（stat_，geom_，annotate），这三类就是实现一个函数一个图层的核心函数。
+微调图型：严格意义上说，这一类函数不是再实现图层，而是在做局部调整。
+scale_：直译为标尺，这就是与aes内的各种美学（shape、color、fill、alpha）调整有关的函数。
+guides：调整所有的text。
+coord_：调整坐标。
+theme：调整不与数据有关的图的元素的函数。
+
+
+
 
 
 
