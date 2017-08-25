@@ -91,6 +91,6 @@ ggplot(mpg, aes(cty, hwy)) +
   ylab("highway miles per gallon") + #y轴名称
   ggtitle("city vs. highway miles per gallon") #图标标题
 
-
+new_function <- function(i){ if(i >= 0) {data$add = 1} else{data$add = 0} return(i) }
 
 
